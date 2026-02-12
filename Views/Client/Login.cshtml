@@ -1,0 +1,31 @@
+﻿@{
+    // Cast to strongly typed objects (Makes it easier to work with objects and their values)
+    ClientModel Client = ViewBag.Client;
+    CultureInfo CurrentCulture = ViewBag.CurrentCulture;
+
+    // Set the layout for the page
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="block">
+    
+    @* Title *@
+    <h1>@ViewBag.Title</h1>
+
+    <div class="annytab-spacing-20"></div>
+
+    @* Body *@
+    <p>Här kan ni logga in på ert konto, skapa ett nytt konto eller begära ett nytt lösenord om ni har glömt det gamla. När ni har loggat in 
+        kan ni ändra e-post och / eller lösenord. Om ni har glömt ert lösenord måste ni ange en e-postadress för ett konto som finns registrerat 
+        på vår webbplats.
+    </p>
+
+</div>
+
+@* Login form *@
+<div class="annytab-spacing-40"></div>
+<div class="block">
+    <h2><i class="fa-solid fa-unlock fa-fw"></i> Logga in</h2>
+    <div class="annytab-spacing-20"></div>
+    @await Html.PartialAsync("/Views/Shared/_ClientLogin.cshtml")
+</div>

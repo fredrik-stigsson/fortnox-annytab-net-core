@@ -1,0 +1,150 @@
+﻿/* Containers */
+.annytab-notifier-container {
+    display: block;
+    z-index: 200;
+    position: fixed;
+    max-width: calc(100% - 10px); /* adjust for margin */
+    max-height: 100%;
+    overflow: auto;
+}
+
+/* General styles */
+.annytab-notifier-box {
+    display: none;
+    position: relative;
+    margin: 5px;
+    width: 500px;
+    max-width: calc(100% - 10px); /* adjust for margin */
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    background: #fff;
+    border: 1px solid #999;
+    border-left: 5px solid #999;
+}
+
+.annytab-notifier-padding {
+    display: block;
+    padding: 15px 15px 15px 65px;
+    text-align: left;
+}
+
+.annytab-notifier-icon {
+    display: inline-block;
+    position: absolute;
+    font-size: 28px; /* 32px is actual height */
+    top: calc(50% - 16px);
+    left: 15px;
+    margin: auto;
+}
+
+.annytab-notifier-message {
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+}
+
+.annytab-notifier-progress {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #ccc;
+}
+
+/* Box positions */
+.annytab-notifier-top-left {
+    top: 5px;
+    left: 5px;
+}
+
+.annytab-notifier-top-center {
+    top: 5px;
+    left: 50%;
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+}
+
+.annytab-notifier-top-right {
+    top: 5px;
+    right: 5px;
+}
+
+.annytab-notifier-center-center {
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+.annytab-notifier-bottom-left {
+    bottom: 5px;
+    left: 5px;
+}
+
+.annytab-notifier-bottom-center {
+    bottom: 5px;
+    left: 50%;
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+}
+
+.annytab-notifier-bottom-right {
+    bottom: 5px;
+    right: 5px;
+}
+
+/* Message types */
+.annytab-notifier-success {
+    border-left: 5px solid #51A351;
+}
+
+.annytab-notifier-success .annytab-notifier-icon {
+    color: #51A351;
+}
+
+.annytab-notifier-error {
+    border-left: 5px solid #BD362F;
+}
+
+.annytab-notifier-error .annytab-notifier-icon {
+    color: #BD362F;
+}
+
+.annytab-notifier-info {
+    border-left: 5px solid #2F96B4;
+}
+
+.annytab-notifier-info .annytab-notifier-icon {
+    color: #2F96B4;
+}
+
+.annytab-notifier-warning {
+    border-left: 5px solid #CC7606;
+}
+
+.annytab-notifier-warning .annytab-notifier-icon {
+    color: #CC7606;
+}
+
+/* Close button */
+.annytab-notifier-close  {
+    position: absolute;
+    top: calc(50% - 10px);
+    right: 10px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    color: #000;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.annytab-notifier-close:hover {
+    color: #f00000;
+}

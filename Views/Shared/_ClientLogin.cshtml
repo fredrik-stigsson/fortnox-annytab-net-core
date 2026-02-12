@@ -1,0 +1,29 @@
+@*Input form*@
+<form id="loginForm" method="post" enctype="multipart/form-data">
+
+    @*Hidden data*@
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="integration" value="@ViewBag.Integration" />
+    <input type="hidden" name="code" value="@ViewBag.Code" />
+    <input type="hidden" name="redirect" value="@ViewBag.Redirect" />
+
+    <label for="email" class="label">Din e-post</label>
+    <input type="email" name="email" class="input" value="" placeholder="Ange din e-post"
+        required data-error-required="Du måste ange en e-postadress." />
+    
+    <div class="annytab-spacing-20"></div>
+
+    <label for="password" class="label">Lösenord</label>
+    <input type="password" name="password" class="input" value="" placeholder="Ange ett lösenord"
+        required data-error-required="Du måste ange ett lösenord." />
+
+    <div class="annytab-spacing-40"></div>
+
+    @*Buttons*@
+    <div>
+        <input type="button" class="button btn-disablable" onclick="submitForm('/klient/inloggning', '#loginForm')" value="Logga in" disabled />
+        <input type="button" class="button btn-disablable" onclick="submitForm('/klient/skapa', '#loginForm')" value="Skapa konto" disabled />
+        <input type="button" class="button btn-disablable" onclick="submitForm('/klient/losenord', '#loginForm')" value="Glömt lösenord" disabled />
+    </div>
+
+</form>

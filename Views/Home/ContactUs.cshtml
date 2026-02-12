@@ -1,0 +1,58 @@
+﻿@{
+    // Set the layout for the page
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="block">
+
+    @* Title *@
+    <h1>@ViewBag.Title</h1>
+
+    <div class="annytab-spacing-20"></div>
+
+    @* Body *@  
+    <p>Ni kan kontakta oss genom att använda nedanstående kontaktformulär. Kontakta oss gärna om ni upplever något problem med 
+        någon av våra integrationer. Ni kan också kontakta oss om ni har förslag på nya integrationer som ni är intresserade av 
+        att vi utvecklar.
+    </p>
+
+    <div class="annytab-spacing-20"></div>
+
+    @*Input form*@
+    <form id="inputForm" action="/kontakta-oss" method="post" enctype="multipart/form-data">
+
+        @*Hidden data*@
+        @Html.AntiForgeryToken()
+
+        <label for="email" class="label">Din e-post</label>
+        <input type="email" name="email" class="input" value="" placeholder="Ange din e-post"
+            required autofocus data-error-required="Du måste ange en e-postadress." maxlength="255" />
+        
+        <div class="annytab-spacing-20"></div>
+
+        <label for="subject" class="label">Ämne</label>
+        <input type="text" name="subject" class="input" value="" placeholder="Ange ett ämne"
+            required data-error-required="Du måste ange ett ämne." maxlength="255" />
+
+        <div class="annytab-spacing-20"></div>
+
+        <label for="message" class="label">Meddelande</label>
+        <textarea name="message" class="input" placeholder="Skriv ett meddelande ..."
+                required data-error-required="Du måste skriva ett meddelande."></textarea>
+
+        <div class="annytab-spacing-20"></div>
+
+        @*Buttons*@
+        <div>
+            <input type="button" class="button btn-disablable" onclick="submitFormWithRecaptcha('/kontakt')" value="Skicka" disabled />
+            <input type="button" class="button btn-disablable" value="Avbryt" onclick="location.href='/'" disabled />
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <script async src="https://www.google.com/recaptcha/api.js?render=6Le0PuIoAAAAAIIuQfg84Kui2Fi1XFfRutd5j8V9"></script>
+}
+

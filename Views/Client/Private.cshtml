@@ -1,0 +1,72 @@
+﻿@{
+    // Cast to strongly typed objects (Makes it easier to work with objects and their values)
+    SiteOptions SiteOptions = ViewBag.SiteOptions;
+    ClientModel Client = ViewBag.Client;
+    CultureInfo CurrentCulture = ViewBag.CurrentCulture;
+
+    // Get client id of integration
+    string ClientId = "UNKNOWN";
+    if(SiteOptions != null && SiteOptions.FortnoxOptions != null && SiteOptions.FortnoxOptions.ContainsKey(ViewBag.Integration)) {
+        ClientId = SiteOptions!.FortnoxOptions![ViewBag.Integration].ClientId!;
+    }
+
+    // Set the layout for the page
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="block">
+    
+    @* Title *@
+    <h1>@ViewBag.Title</h1>
+
+    <div class="annytab-spacing-20"></div>
+
+    @* Body *@
+    <p>
+        Detta är en privat integration. Du kan endast aktivera din integration när du skickats hit via Fortnox med en auktorisationskod, du har 10 minuter på 
+        dig att aktivera din integration innan auktorisationskoden blir ogiltig. Du behöver normalt sätt bara aktivera din integration en gång, undantaget gäller 
+        om din integration har varit inaktiv (inga förfrågningar) under 30 dagar. Om din integration har blivit avaktiverad så måste du aktivera denna igen.
+    </p>
+
+</div>
+
+@* Login *@
+@if (Client == null && ViewBag.Code != null) {
+<div class="annytab-spacing-40"></div>
+<div class="block">
+    <h2><i class="fa-solid fa-unlock fa-fw"></i> Aktivera din integration</h2>
+    <div class="annytab-spacing-20"></div>
+    <p>Du aktiverar din integration genom att logga in eller genom att skapa ett nytt konto.</p>
+    <div class="annytab-spacing-20"></div>
+    @await Html.PartialAsync("/Views/Shared/_ClientLogin.cshtml")
+</div>
+}
+else if (ViewBag.Code != null) {
+    <div class="annytab-spacing-40"></div>
+    <div class="block">
+        <h2><i class="fa-solid fa-unlock fa-fw"></i> Aktivera din integration</h2>
+        <p>Du aktiverar din integration genom att klicka på nedanstående knapp.</p>
+        <div class="annytab-spacing-20"></div>
+        <form id="activateForm" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="integration" value="@ViewBag.Integration" />
+            <input type="hidden" name="code" value="@ViewBag.Code" />
+            <input type="hidden" name="redirect" value="@ViewBag.Redirect" />
+            <input type="button" class="button btn-disablable" onclick="submitForm('/klient/aktivera', '#activateForm')" value="Aktivera din integration" disabled />
+        </form>
+    </div>
+}
+else {
+    <div class="annytab-spacing-40"></div>
+    <div class="block">
+        <h2><i class="fa-solid fa-unlock fa-fw"></i> Begär auktorisationskod</h2>
+        <div class="annytab-spacing-20"></div>
+        <p>Du kommer att bli ombedd att logga in på ett konto hos Fortnox. När du skickas tillbaka till denna sida igen måste du aktivera din integration 
+            för att hela processen skall kunna slutföras.
+        </p>
+        <div class="annytab-spacing-20"></div>
+        <form>
+            <input type="button" class="button btn-disablable" onclick="location.href='@("https://apps.fortnox.se/oauth-v1/auth?client_id=" + ClientId + "&scope=archive%20article%20bookkeeping%20companyinformation%20connectfile%20costcenter%20currency%20customer%20inbox%20invoice%20noxfinansinvoice%20offer%20order%20payment%20price%20print%20profile%20project%20salary%20settings%20supplier%20supplierinvoice&state=test&access_type=offline&response_type=code&account_type=service")'" value="Hämta auktorisationskod" disabled />
+        </form>
+    </div>
+}

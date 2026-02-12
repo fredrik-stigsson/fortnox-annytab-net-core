@@ -1,0 +1,42 @@
+@{
+    // Cast to strongly typed objects (Makes it easier to work with objects and their values)
+    string subject = ViewBag.Subject;
+    string message = ViewBag.Message;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-post</title>
+    <meta charset="utf-8" />
+    <style scoped>
+        a { color: #285b2a; text-decoration:none; cursor:pointer; }
+        a:hover {text-decoration: underline; }
+        img { border: 0; padding: 0; margin: 0 3px 0 0; vertical-align: middle;}
+        h1 { font-size: 24px; line-height: 36px; margin: 0; padding: 0;}
+        p { font-size:14px; line-height:22px; margin: 0; padding: 0;}
+        .td-heading {margin: 0;padding: 10px 5px 0 5px; border-top: 3px solid #285b2a;}
+        .td-bread-text {padding:20px 5px 20px 5px;}
+        .td-footer {border-top: 2px solid #e7e7e7;padding:5px;}
+        .text {color:#666;font-weight:normal;white-space:nowrap;}
+    </style>
+</head>
+<body>
+    <table cellspacing="0" cellpadding="0" style="font-family:Arial;width:100%;max-width:1024px;-webkit-print-color-adjust:exact;">
+        <tr>
+            <td class="td-heading"><h1>@subject</h1></td>
+        </tr>
+        <tr>
+            <td class="td-bread-text"><p>@Html.Raw(message)</p></td>
+        </tr>
+        <tr>
+            <td class="td-footer">
+                <p class="text">A Name Not Yet Taken AB</p>
+                <p class="text">Skonertgatan 12</p>
+                <p class="text">302 38 Halmstad</p>
+                <p><a href="https://fortnox.annytab.se">&#187; Fortnox integrationer</a></p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

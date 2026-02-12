@@ -1,0 +1,42 @@
+﻿@{
+    // Cast to strongly typed objects (Makes it easier to work with objects and their values)
+    ClientModel Client = ViewBag.Client;
+    CultureInfo CurrentCulture = ViewBag.CurrentCulture;
+
+    // Set the layout for the page
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="block">
+
+    @* Title *@
+    <h1>@ViewBag.Title</h1>
+
+    <div class="annytab-spacing-20"></div>
+
+    @* Body *@
+    <p>
+        Vi utvecklar integrationer mellan Fortnox och andra system, främst när det gäller e-handel såsom OpenCart. Du kan kontakta oss om du har ett specifikt 
+        önskemål om en integration. Du köper våra integrationer via Fortnox och aktiverar dem på vår hemsida genom att logga in, skapa ett konto eller klicka på 
+        knappen "Aktivera integration" om du redan är inloggad på vår hemsida. Du kan endast aktivera integrationen när du skickas till vår hemsida via Fortnox. När du en gång 
+        har aktiverat vår integration så behöver du normalt sett inte göra det här igen, undantaget gäller om din integration har varit inaktiv (inga förfrågningar) under 30 dagar. 
+        Det kostar inget att skapa ett konto via vår hemsida, det är helt gratis.<br /><br />
+        
+        Du använder e-post och lösenord som du har skapat på vår hemsida i din specifika integration för att kunna koppla din integration till ditt företag i Fortnox. Du 
+        behöver också ladda hem en specifik integration och installera i det system som skall kopplas till Fortnox. Den här tjänsten fungerar enbart som en växel för att hantera 
+        kommunikationen mellan ditt program och Fortnox.<br /><br />
+
+        Du kan logga in eller skapa ett nytt konto via nedanstående formulär, när du har loggat in kan du ändra din e-post och / eller ditt lösenord. När du har loggat in 
+        kan du också radera ditt konto. Om du har glömt ditt lösenord så kan du fylla i din e-post och klicka på knappen "Glömt lösenord".
+    </p>
+</div>
+
+@* Login *@
+@if (Client == null) {
+<div class="annytab-spacing-40"></div>
+<div class="block">
+    <h2><i class="fa-solid fa-unlock fa-fw"></i> Logga in</h2>
+    <div class="annytab-spacing-20"></div>
+    @await Html.PartialAsync("/Views/Shared/_ClientLogin.cshtml")
+</div>
+}

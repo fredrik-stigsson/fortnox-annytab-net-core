@@ -1,0 +1,118 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    // Cast to strongly typed objects (Makes it easier to work with objects and their values)
+    SiteOptions SiteOptions = ViewBag.SiteOptions;
+    string? CurrentPage = ViewBag.CurrentPage;
+
+    // Get a base url
+    string BaseUrl = "";
+    if(SiteOptions.GeneralOptions != null) {
+      BaseUrl = SiteOptions.GeneralOptions.BaseUrl.GetValueOrDefault();
+    }
+}
+
+<!DOCTYPE html>
+<html lang="sv" prefix="og: https://ogp.me/ns#">
+<head>
+
+    @* Title and meta tags *@
+    <base href="@BaseUrl" />
+    <title>@ViewBag.Title</title>
+    <meta name="description" content="@ViewBag.MetaDescription" />
+    <meta name="keywords" content="@ViewBag.MetaKeywords" />
+    <link rel="canonical" href="@ViewBag.MetaCanonical" />
+    <meta name="robots" content="@ViewBag.MetaRobots" />
+    <meta charset="utf-8" />
+    <meta name="handheldFriendly" content="true" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="google" content="notranslate">
+
+    @* Facebook meta tags *@
+    <meta property="og:title" content="@ViewBag.Title" />
+    <meta property="og:description" content="@ViewBag.MetaDescription" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/img/logo-512.webp" />
+    <meta property="og:url" content="@ViewBag.MetaCanonical" />
+    <meta property="og:site_name" content="Fortnox.Annytab.se" />
+
+    @* Styling *@
+    <link rel="icon" href="/favicon.ico" asp-append-version="true" />
+    <link rel="apple-touch-icon" href="/img/logo180.webp" asp-append-version="true" />
+    <link rel="manifest" href="/site.webmanifest" asp-append-version="true" />
+    <link rel="stylesheet" href="/css/annytab.layout.min.css" asp-append-version="true" />
+    <link href="/css/fontawesome/all.min.css" rel="preload" as="style" onload="this.rel='stylesheet'" asp-append-version="true" />
+    <link href="/css/annytab.notifier.min.css" rel="preload" as="style" onload="this.rel='stylesheet'" asp-append-version="true"/>
+    
+</head>
+<body>
+
+    @* No JavaScript *@
+    <noscript>Din webbläsare har inte aktiverat stöd för JavaScript. JavaScript måste vara aktiverat för att den här hemsidan skall fungera fullt ut.</noscript>
+
+    @* Skip to content *@
+    <a aria-label="Hoppa till innehåll" class="skip-to-content" href="#main">Hoppa till innehåll</a>
+
+    @* Master container *@
+    <div class="layout-master-container">
+
+      @* Client menu *@
+      <nav class="menu" aria-label="Meny för inloggade klienter">
+          <ul>
+          @if (User != null && User.Identity != null && User.Identity.IsAuthenticated) {
+            <li title="Inloggad som @User.Identity.Name"><i class="fa-solid fa-unlock fa-fw"></i> @User.Identity.Name</li>
+            <li><a href="/klient"><i class="fa-solid fa-square-pen fa-fw"></i> Redigera</a></li>
+            <li><a href="/klient/utloggning"><i class="fa-solid fa-lock fa-fw"></i> Logga ut</a></li>
+          }
+          else {
+            <li><a href="/klient/inloggning"><i class="fa-solid fa-unlock fa-fw"></i> Logga in</a></li>
+          }
+          </ul>
+        </nav>
+      
+
+      @* Header *@
+      <header>
+         <a href="/"><img src="/img/logo-standard.webp" alt="Logotyp för fortnox.annytab.se" width="512" height="68" asp-append-version="true"/></a>
+      </header>
+
+      @* Main menu *@
+      <nav class="menu" aria-label="Huvudmeny">
+        <ul>
+          <li><a href="/"><i class="fa-solid fa-house fa-fw"></i> Hem</a></li>
+          <li><a href="/opencart"><i class="fa-brands fa-opencart fa-fw"></i> OpenCart</a></li>
+          <li><a href="/om"><i class="fa-solid fa-address-card fa-fw"></i> Om oss</a></li>
+          <li><a href="/integritetspolicy"><i class="fa-solid fa-shield fa-fw"></i> Integritetspolicy</a></li>
+          <li><a href="/kontakt"><i class="fa-solid fa-envelope fa-fw"></i> Kontakta oss</a></li> 
+        </ul>
+      </nav>
+
+      @* Main Content *@
+      <main id="main">
+          @RenderBody()
+      </main>
+
+      @* Footer *@
+      <footer>
+          <a href="https://www.annytab.se" target="_blank" rel="publisher noopener noreferrer"><img loading="lazy" src="/img/annytab.webp" alt="A Name Not Yet Taken AB" width="32" height="32" /></a>
+          <div class="text">
+            &copy;&nbsp;2023, 
+            <a href="#" onclick="window.__tcfapi('displayConsentUi', 2, function() {} );return false;">Integritet</a>
+          </div>
+      </footer>
+
+    </div>
+
+    @* Scripts *@
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXTTV8BFHT"></script>
+    <script async src="/js/annytab/quantcast.min.js" asp-append-version="true"></script>
+    <script async src="/js/annytab/annytab.effects.min.js" asp-append-version="true"></script>
+    <script async src="/js/annytab/annytab.notifier.min.js" asp-append-version="true"></script>
+    <script async src="/js/annytab/annytab.html5.validation.min.js" asp-append-version="true"></script>
+    <script async src="/js/annytab/annytab.front.default.min.js" asp-append-version="true"></script>
+
+    @* Scripts and styles from child views *@
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

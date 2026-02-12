@@ -1,0 +1,76 @@
+﻿@{
+    // Cast to strongly typed objects (Makes it easier to work with objects and their values)
+    ClientModel Client = ViewBag.Client;
+
+    // Set the layout for the page
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="block">
+
+    @* Title *@
+    <h1>@ViewBag.Title</h1>
+
+    <div class="annytab-spacing-20"></div>
+
+    @* Body *@
+    <p>Här kan du redigera dina inloggningsuppgifter. Du använder e-post och lösenord för ansluta din integration, om du ändrar dessa uppgifter måste du 
+        även ändra i inställningarna för din integration. Du kan enkelt radera ditt konto genom att klicka på knappen "Radera konto" längst ned i formuläret. 
+        Vi behandlar dina personuppgifter i enlighet med vår integritetspolicy, du kan <a href="/integritetspolicy" target="_blank">läsa vår integritetspolicy här</a>.
+    </p>
+
+</div>
+
+@*Input form*@
+<form id="inputForm" action="/klient/uppdatera" method="post" enctype="multipart/form-data">
+
+    @*Hidden data*@
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Client.Id.GetValueOrDefault()" />
+
+    <div class="annytab-spacing-40"></div>
+
+    <div class="block">
+
+        <label for="Email" class="label">E-post</label>
+        <input type="email" name="Email" class="input" value="@Client.Email.GetValueOrDefault()" placeholder="Ange en e-postadress" autofocus
+            required data-error-required="Du måste ange en e-postadress." data-validation-remote="/klient/validera/epost" 
+            data-error-remote="E-postadressen är upptagen, vänligen välj en annan." />
+
+        <div class="annytab-spacing-20"></div>
+
+        <label for="Password" class="label">Lösenord</label>
+        <input type="password" name="Password" class="input" placeholder="Ange ett lösenord (lämna tomt om du vill behålla det gamla)" />
+
+        <div class="annytab-spacing-20"></div>
+        
+        <label for="Password" class="label">Bekräfta lösenord</label>
+        <input type="password" name="ConfirmPassword" class="input" placeholder="Bekräfta lösenord"
+            data-validation-equalto="Password" data-error-equalto="Lösenordet kunde inte bekräftas." />
+
+    </div>
+
+    @if(Client.Integration != null) {
+        foreach(KeyValuePair<string, AuthorizationModel> entry in Client.Integration) {
+            <div class="annytab-spacing-40"></div>
+            <div class="block">
+                <h2><i class="@CommonService.GetIntegrationIcon(entry.Key)"></i> @entry.Key</h2>
+                <div class="annytab-spacing-20"></div>
+                <label for="@entry.Key" class="label">Åtkomsttoken</label>
+                <textarea name="accesstoken" class="input" readonly>@entry.Value.AccessToken</textarea>
+                <div class="annytab-spacing-20"></div>
+                <label for="refreshtoken" class="label">Förnyelsetoken</label>
+                <input type="text" name="refreshtoken" class="input" value="@entry.Value.RefreshToken" readonly />
+            </div>
+        }
+    }
+
+    <div class="annytab-spacing-40"></div>
+
+    @*Buttons*@
+    <div class="block">
+        <input type="submit" class="button btn-disablable" value="Spara" disabled />
+        <input type="button" class="button-red btn-disablable" value="Radera konto" onclick="deletePost('/klient/radera');" disabled />
+    </div>
+
+</form>
